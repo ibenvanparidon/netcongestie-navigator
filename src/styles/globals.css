@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'DM Sans', sans-serif;
+    color: #1A1A2E;
+    background-color: #F7F8FA;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    color: #0B2447;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white font-heading font-semibold px-6 py-3 rounded-card
+           hover:bg-accent-hover transition-all duration-200 shadow-button
+           focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2
+           active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary font-heading font-semibold px-6 py-3 rounded-card
+           border-2 border-primary hover:bg-primary hover:text-white
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2
+           active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-card shadow-card p-6;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-card border border-gray-200 bg-white
+           text-text font-body text-base
+           focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary
+           transition-all duration-150 placeholder-text-muted;
+  }
+
+  .section-title {
+    @apply font-heading font-bold text-primary;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded-full;
+  }
+
+  .badge-warning {
+    @apply bg-orange-100 text-orange-700 text-xs font-semibold px-2 py-1 rounded-full;
+  }
+}
+
+/* Netwerk SVG achtergrond patroon */
+.network-bg {
+  background-color: #0B2447;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='10' cy='10' r='2' fill='%23F4840A' fill-opacity='0.15'/%3E%3Ccircle cx='50' cy='10' r='2' fill='%23F4840A' fill-opacity='0.1'/%3E%3Ccircle cx='10' cy='50' r='2' fill='%23F4840A' fill-opacity='0.1'/%3E%3Ccircle cx='70' cy='40' r='2' fill='%23F4840A' fill-opacity='0.12'/%3E%3Ccircle cx='40' cy='70' r='2' fill='%23F4840A' fill-opacity='0.08'/%3E%3Cline x1='10' y1='10' x2='50' y2='10' stroke='%23F4840A' stroke-opacity='0.06' stroke-width='1'/%3E%3Cline x1='10' y1='10' x2='10' y2='50' stroke='%23F4840A' stroke-opacity='0.06' stroke-width='1'/%3E%3Cline x1='50' y1='10' x2='70' y2='40' stroke='%23F4840A' stroke-opacity='0.05' stroke-width='1'/%3E%3Cline x1='10' y1='50' x2='40' y2='70' stroke='%23F4840A' stroke-opacity='0.05' stroke-width='1'/%3E%3Cline x1='70' y1='40' x2='40' y2='70' stroke='%23F4840A' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* Stap animaties */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.35s ease-out both;
+}
+
+/* Blur overlay */
+.blur-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.blur-overlay::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, white 80%);
+  pointer-events: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F8FA;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

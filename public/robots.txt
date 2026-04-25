@@ -1,0 +1,6 @@
+﻿# robots.txt — NetCongestie Navigator
+User-agent: *
+Allow: /
+Disallow: /.netlify/
+Disallow: /api/
+Sitemap: https://netcongestie-navigator.netlify.app/sitemap.xml

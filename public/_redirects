@@ -1,0 +1,7 @@
+# Redirect van de Netlify-subdomeinen door naar ibenvanparidon.nl/netcongestie-navigator
+# NOTE: dit werkt pas volledig als er op ibenvanparidon.nl een reverse proxy staat
+# die /netcongestie-navigator doorgeeft aan https://netcongestie-navigator.netlify.app
+https://netcongestie-navigator.netlify.app/*  https://ibenvanparidon.nl/netcongestie-navigator/:splat  301!
+
+# SPA fallback, zodat React Router de routes afhandelt
+/*  /index.html  200
